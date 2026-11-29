@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e0b"><title>NULL ARCHIVE // NODE 000</title>
+<style>
+:root{color-scheme:dark;--bg:#090e0b;--panel:#101812;--line:#315039;--green:#8aff9a;--muted:#78947d;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#142319 0%,transparent 55%),var(--bg);color:#d5e5d7;font-family:Consolas,"Courier New",monospace;display:flex;align-items:center;justify-content:center}
+.shell{width:min(720px,100%);border:1px solid var(--line);background:rgba(9,14,11,.96);box-shadow:0 0 45px #0009}
+header,footer{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.brand,h1{color:var(--green);letter-spacing:.12em}.brand{font-weight:bold}.status{color:var(--green);font-size:11px;border:1px solid var(--line);padding:6px 9px}
+main{padding:clamp(22px,5vw,42px)}h1{text-align:center;font-size:clamp(23px,5vw,34px);margin:8px 0}.sub{color:var(--muted);text-align:center;font-size:11px;letter-spacing:.13em;margin-bottom:30px}
+.panel{border:1px solid var(--line);background:var(--panel);padding:20px;margin:18px 0}label{display:block;color:var(--green);font-size:11px;margin:12px 0 7px}
+input{width:100%;background:#080d09;color:var(--green);border:1px solid #45634b;padding:13px;font:inherit;outline:none}input:focus{border-color:var(--green)}
+button{width:100%;margin-top:16px;padding:13px;color:var(--green);background:#17351e;border:1px solid #45634b;font:inherit;cursor:pointer;letter-spacing:.08em}button:hover{background:#204729}
+.message{min-height:20px;color:var(--red);font-size:12px;margin-top:12px}.hidden{display:none!important}.record{border-left:2px solid var(--green);padding:4px 0 4px 16px;margin:18px 0;line-height:1.8;overflow-wrap:anywhere}.key,.tiny{color:var(--muted)}.warning{color:var(--red);margin-top:22px}
+.file{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:13px;margin-top:10px;color:var(--green)}.tiny{font-size:11px;line-height:1.7}
+footer{border-top:1px solid var(--line);border-bottom:0;color:#58705d;font-size:10px;flex-wrap:wrap}
+@media(max-width:480px){header{padding:14px}main{padding:20px 16px}.panel{padding:15px}}
+</style></head><body><div class="shell">
+<header><div class="brand">NULL ARCHIVE</div><div class="status">● SYSTEM ONLINE</div></header>
+<main>
+<section id="loginView"><h1>ARCHIVE TERMINAL</h1><div class="sub">NODE 000 // AUTHENTICATION REQUIRED</div>
+<div class="panel"><div class="tiny">USER AUTHENTICATION REQUIRED</div>
+<label for="username">USERNAME</label><input id="username" value="GUEST" autocomplete="username" spellcheck="false">
+<label for="password">PASSWORD</label><input id="password" type="password" placeholder="ENTER ACCESS KEY" autocomplete="off">
+<button id="loginButton" type="button">AUTHENTICATE</button><div id="message" class="message" role="status" aria-live="polite"></div></div>
+<div class="tiny">SYSTEM VERSION: 0.0.43<br>LAST CONNECTION: UNKNOWN<br>ARCHIVE STATUS: RESTRICTED</div></section>
+<section id="archiveView" class="hidden"><h1>ACCESS GRANTED</h1><div class="sub">WELCOME BACK, GUEST.</div>
+<div class="panel"><div class="tiny">RECORD 000 // RECOVERED METADATA</div><div class="record">
+<div><span class="key">OWNER:</span> MISSING_404</div><div><span class="key">CREATION DATE:</span> UNKNOWN</div><div><span class="key">LAST MODIFIED:</span> 2017-08-13</div><div><span class="key">STATUS:</span> DELETED</div><div><span class="key">BACKUP STATUS:</span> FOUND</div><div><span class="key">BACKUP DATE:</span> 2017-08-14</div></div><div class="warning">WARNING: THIS RECORD SHOULD NOT EXIST.</div></div>
+<div class="tiny">AVAILABLE FILES</div><div class="file"><span>RECORD_000.txt</span><small>OPEN</small></div><div class="file"><span>PLAYER_HISTORY.txt</span><small>OPEN</small></div><div class="file"><span>BACKUP_044.dat</span><small>LOCKED</small></div>
+<p class="tiny" style="margin-top:24px">ONE NEW FILE DETECTED.<br>FILE ID: 044<br>STATUS: ENCRYPTED</p><button id="logoutButton" type="button">TERMINATE SESSION</button></section>
+</main><footer><span>NULL ARCHIVE // NODE 000</span><span>FICTIONAL INTERACTIVE MYSTERY</span></footer></div>
+<script>
+const ACCESS_CODE="DAY43"; // ARG puzzle gate only; visible in page source, not real security.
+const loginView=document.getElementById("loginView"),archiveView=document.getElementById("archiveView"),password=document.getElementById("password"),message=document.getElementById("message");
+function authenticate(){if(password.value.trim()===ACCESS_CODE){loginView.classList.add("hidden");archiveView.classList.remove("hidden");message.textContent="";}else{message.textContent="ERROR 403 // ACCESS DENIED";password.value="";password.focus();}}
+document.getElementById("loginButton").addEventListener("click",authenticate);
+password.addEventListener("keydown",e=>{if(e.key==="Enter")authenticate();});
+document.getElementById("logoutButton").addEventListener("click",()=>{archiveView.classList.add("hidden");loginView.classList.remove("hidden");password.value="";message.textContent="SESSION TERMINATED.";});
+</script></body></html>
